@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <title>Lista de Tareas</title>
+    
+     <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+     <main>
+        <button id="tema"><i class="fa-solid fa-moon"></i></button>
+        <h2>Lista de tareas</h2>
+        <form action="" id="form" class="form">
+            <input type="text" placeholder="Nueva tarea" id="inp-tarea" autofocus> 
+            <button>Agregar</button>
+        </form>
+        <input type="text" placeholder="Buscar" disabled>
+
+        <div class="cont_filtros">
+            <button class="filtro" data-accion="">Todas</button>
+            <button class="filtro" data-accion="true">Completadas</button>
+            <button class="filtro" data-accion="false">Incompletas</button>
+        </div>
+
+        <ul id="contTareas">
+        </ul>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+
+    <script src="tema.js"></script>
+</body>
+</html>
