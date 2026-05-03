@@ -14,8 +14,8 @@ export class TareaModel {
             completado: false
         };
         this.tareas.push(nuevaTarea);
-        // return nuevaTarea;
         this.guardar();
+        // return nuevaTarea;
     }
 
     eliminarTarea(id) {
@@ -34,10 +34,17 @@ export class TareaModel {
         }
 
     }
+    //edicion de tareas(cambiar texto)
+    editarTarea(id,newText){
+        const tarea = this.tareas.find(tar => tar.id === id);
+        if(tarea) {
+            tarea.texto=newText;
+
+            this.guardar();
+        }
+    }
 
     //guardra en localStorage
-
-    
     guardar() {
         localStorage.setItem('tareas', JSON.stringify(this.tareas));
     }
@@ -46,8 +53,16 @@ export class TareaModel {
         this.tareas = JSON.parse(localStorage.getItem('tareas')) || [];
     }
 
+    //retorna total de tareas(array)
     obtenerTareas() {
         return this.tareas;
+    }
+
+    //retorna tarea por Id
+    getTarea(id){
+        this.tareas.find(tarea=>{
+            return tarea.id===id;
+        }) 
     }
 
 }

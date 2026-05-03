@@ -4,3 +4,16 @@
 # codigo pruebas
 tema.js
 
+# document.createRange();--> crea un objeto vacio
+# .createRange(); crea un objeto llamado range(rango): puede ser una parte del texto, todo un elemento, desde un pto. A hasta un pto. B
+
+# range.selectNodeContents(spanTexto); --> selecciona el contenido interno de este elemento; spantexto no es la clase, es el nombre del nodo(guardado en una variable)
+
+# rango.collapse(false); parametro true= cursor al inicio
+# rango.collapse(false); parametro false= cursor al final
+
+# window.getSelection(); --> devuelve un texto seleccionado(donde empieza y donde termina); 
+
+# seleccion.removeAllRanges(); --> borra cualquier seleccion previa
+
+# sel.addRange(range); --> aplica una seleccion (cursor o texto)

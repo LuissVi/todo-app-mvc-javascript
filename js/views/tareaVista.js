@@ -8,7 +8,6 @@ export class TareaVista {
         this.form = document.querySelector('#form');
         this.btnsFiltro = document.querySelectorAll('.filtro')
         this.btnTema = document.querySelector('#tema');
-
     }
 
 
@@ -27,6 +26,7 @@ export class TareaVista {
 
         //obtenemos la tarea del objeto(modelo)
         spanTexto.textContent = tarea.texto;
+        spanTexto.classList.add('editar');
 
         const spanBtns = document.createElement('span');
         spanBtns.classList.add('spBotones');
@@ -42,8 +42,13 @@ export class TareaVista {
         btnCheck.dataset.accion = 'hecho';
         btnCheck.innerHTML = `<i class="fa-solid fa-check"></i>`;
 
+        //boton editar
+        const btnEdit = document.createElement('button');
+        btnEdit.dataset.accion = 'editar';
+        btnEdit.innerHTML = `<i class="fa-regular fa-pen-to-square"></i>`;
+
         //insertamos los botones al span
-        spanBtns.append(btnDel, btnCheck);
+        spanBtns.append(btnDel,btnCheck,btnEdit);
         //insertamos a la lista
         li.append(spanTexto, spanBtns);
 
@@ -107,6 +112,8 @@ export class TareaVista {
             localStorage.setItem('tema', 'light');
         }
     }
+
+   
 }
 
 

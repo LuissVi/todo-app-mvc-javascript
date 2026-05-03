@@ -158,7 +158,9 @@ main{
      border-radius: 14px;
      border: 1px solid #e5e7eb;
      transition: 0.3s;
+     transition: all 0.2s ease;
  }
+
 
  ul li:hover {
      /* box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); */
@@ -166,14 +168,15 @@ main{
      background: #f0f0ff;
  }
 
- .spanText {
+ /*evita que el texto se expanda sin control*/
+ .editar {
      flex-grow: 1;
-     color: #374151;
+     color: var(--text);
      font-size: 15px;
      word-break: break-word;
  }
 
- /* BOTONES */
+ /* BOTONES de la tarea*/
  .spBotones {
      display: flex;
      gap: 10px;
@@ -189,28 +192,38 @@ main{
      font-size: 15px;
  }
 
- .spBotones button:first-child {
+ .spBotones button:nth-child(1) {
      background: #fee2e2;
      color: #dc2626;
  }
 
- .spBotones button:first-child:hover {
+ .spBotones button:nth-child(1):hover {
      background: #dc2626;
      color: white;
  }
 
- .spBotones button:last-child {
+ .spBotones button:nth-child(2) {
      background: #dcfce7;
      color: #16a34a;
  }
 
- .spBotones button:last-child:hover {
+ .spBotones button:nth-child(2):hover {
      background: #16a34a;
      color: white;
  }
 
+ .spBotones button:nth-child(3) {
+     /* background: #fee2e2; */
+     color: #666;
+ }
+
+ .spBotones button:nth-child(3):hover {
+     background: #666;
+     color: white;
+ }
+
  /* TAREA COMPLETADA */
- .completado {
+ .completado .editar {
      text-decoration: line-through;
      color: #9ca3af;
  }
@@ -234,3 +247,58 @@ main{
     color: var(--btntema);
  }
 
+ /*CONTENIDO EDITABLE*/
+ .editar[contenteditable="true"] {
+    outline: 2px solid #4caf50;
+    border-radius: 4px;
+    padding: 2px 4px;
+}
+
+.editar[contenteditable="true"]:focus {
+    outline: 2px solid #4caf50;
+    background-color: #f0f0f0;
+}
+
+/*animacion de cada tarea al crearse*/
+.acordeon {
+    /* max-height: 0; */
+    overflow: hidden;
+    opacity: 0;
+    transform: scaleX(0);
+    transition: all 0.5s ease;
+}
+
+
+.acordeon.activo {
+     /* max-height: 0; */
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+/*Animacion de cada tarea al eliinar(falta implementar)*/
+
+.acordeonDelet {
+   max-height: 50px; 
+    opacity: 1;
+    transform: scaleX(1);
+    overflow: hidden;
+    transition: all 1s ease,opacity 0.7 ease;
+}
+
+
+.acordeonDelet.activo {
+       max-height: 0; 
+    opacity: 0;
+    transform: scaleX(0);}
+
+
+
+/*media querys*/
+@media (max-width:620px){
+    .form{
+        flex-direction: column;
+    }
+    main{
+        padding: 1rem;
+    }
+}

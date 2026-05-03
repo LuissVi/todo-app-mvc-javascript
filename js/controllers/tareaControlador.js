@@ -33,7 +33,7 @@ export class TareaControlador {
         });
 
         //cambio de tema claro/oscuro
-         this.recuperarTema();
+        this.recuperarTema();
 
         this.vista.btnTema.addEventListener('click', () => {
             this.vista.tema();
@@ -59,8 +59,22 @@ export class TareaControlador {
         //solo guarda en el array dekl modelo
         this.modelo.agregarTarea(texto);
 
+        //obtenemos la ultima tarea del array
+        const nueva = this.modelo.obtenerTareas().at(-1);
+        const li = this.vista.crearTarea(nueva);
+
+        li.classList.add('acordeon');
+
+        this.vista.contTareas.appendChild(li);
+
+        //forzar reflow (clave para animación)
+        li.offsetHeight;
+
+        //abrir acordeón
+        li.classList.add('activo');
+
         //usamos el nuevo metodo(renderTareas() para insertar al DOM
-        this.vista.renderTareas(this.modelo.obtenerTareas());
+        // this.vista.renderTareas(this.modelo.obtenerTareas());
 
         this.vista.limpiarInput();
     }
@@ -76,7 +90,7 @@ export class TareaControlador {
 
         //guardamos el valor encontrado 
         const li = btnClickeado.closest('li');
-        console.log(li);
+        // console.log(li);
 
         //obtenemos el dataset del li que es = al id
         const id = Number(li.dataset.id);
@@ -99,6 +113,54 @@ export class TareaControlador {
 
             //aplicamos togle a la tarea
             li.classList.toggle('completado');
+        }
+
+        //agregamos funcionalidad editar
+        if (btnClickeado.dataset.accion === 'editar') {
+            const spanText = li.querySelector('.editar');
+
+            //hacemos editable el contenido
+            spanText.setAttribute('contenteditable', 'true');
+            spanText.focus();
+
+            //ubicamos el cursor al final del texto
+            const rango = document.createRange();//objeto vacio de seleccion
+            rango.selectNodeContents(spanText);//selecciona el texto interno
+            rango.collapse(false); //ubica el cursor al final
+
+            const seleccion = window.getSelection();
+            seleccion.removeAllRanges();
+            seleccion.addRange(rango);
+
+            //evento guardar al salir del foco
+            spanText.addEventListener('blur', () => {
+
+                spanText.removeAttribute('contenteditable', 'true');
+
+                const nuevoText = spanText.textContent.trim();
+
+                if (nuevoText === '') {
+                    this.vista.renderTareas(this.modelo.obtenerTareas());
+                    return;
+                }
+
+                this.modelo.editarTarea(id, nuevoText);
+                this.vista.renderTareas(this.modelo.obtenerTareas());
+            }), { once: 'true' };
+
+
+
+
+            /*esto se hizo antes como pureba */
+            //pasamos el value del span
+            // const nuevoTexto = prompt('editar Tarea', spanText.textContent);
+
+            // if (nuevoTexto === null || nuevoTexto.trim() === '') return;
+
+            // spanText.textContent = nuevoTexto
+
+            // this.modelo.editarTarea(id,nuevoTexto);
+            // this.vista.renderTareas(this.modelo.obtenerTareas());
         }
     }
 
@@ -132,16 +194,16 @@ export class TareaControlador {
         this.vista.renderTareas(tareasFiltradas);
     }
 
+
+
     //guardar en localStorage
-
-
-    recuperarTema(){
+    recuperarTema() {
         //recuperamso el tema guardado
-        const temaGuardado=localStorage.getItem('tema');
-        if(temaGuardado==='dark'){
+        const temaGuardado = localStorage.getItem('tema');
+        if (temaGuardado === 'dark') {
             document.body.classList.add('dark');
-            const icono=this.vista.btnTema.querySelector('i');
-             icono.classList.remove('fa-moon');
+            const icono = this.vista.btnTema.querySelector('i');
+            icono.classList.remove('fa-moon');
             icono.classList.add('fa-sun');
         }
     }
